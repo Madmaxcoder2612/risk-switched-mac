@@ -5,7 +5,7 @@
 Reads results/fault_summary.md (written by run_all), so the figure cannot
 contain a number that was not measured. Standard library only.
 Run:  python3 tools/figures.py
-Written by an AI assistant.
+Written with an AI assistant.
 """
 import os
 import re

@@ -2,7 +2,7 @@
 # run_all.ps1 - compiles and tests the MAC with Icarus Verilog (inside WSL Ubuntu).
 # Run:  powershell -ExecutionPolicy Bypass -File run_all.ps1
 # Exit code 0 = everything passed, 1 = something failed.
-# Written by an AI assistant.
+# Written with an AI assistant.
 $ErrorActionPreference = 'Stop'
 
 # Work from the folder this script lives in and use only relative paths
@@ -66,7 +66,7 @@ try {
     #    Each must print exactly one TB_RESULT line, and it must say PASS.
     #    mac_campaign is the long one.
     $campaignLines = $null
-    foreach ($name in 'mac_basic', 'mac_faults', 'mac_modes', 'mac_campaign') {
+    foreach ($name in 'mac_basic', 'mac_faults', 'mac_modes', 'mac_waveforms', 'mac_campaign') {
         $ok = Test-Compile @('-DFAULT_INJ', '-s', "tb_$name", '-o', "build/tb_$name.vvp",
                              'mac_tr.v', "tb_$name.v")
         if ($ok) {

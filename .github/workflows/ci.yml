@@ -28,5 +28,8 @@ jobs:
       - name: Draw the figure from the measured results
         run: python3 tools/figures.py
 
-      - name: Committed results and figure are up to date
+      - name: Draw the waveforms from the simulation
+        run: python3 tools/waveforms.py
+
+      - name: Committed results and figures are up to date
         run: git diff --exit-code -- results/ docs/figures/

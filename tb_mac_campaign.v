@@ -8,7 +8,7 @@
 // starts in the last cycle of a run (it needs two cycles of the same run).
 // Writes build/fault_campaign.csv (one line per trial) and build/fault_tables.md.
 // Must be compiled with -DFAULT_INJ. Prints exactly one TB_RESULT line.
-// Written by an AI assistant. See README.md.
+// Written with an AI assistant. See README.md.
 `timescale 1ns/1ps
 
 module mac_campaign #(

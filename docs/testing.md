@@ -15,6 +15,8 @@
   product (one cycle, two cycles, held), over back-to-back runs; risk only with
   `start` or in `DONE`; reset after rule B has remembered a risk; reset during a
   run; `start` while busy.
+- `tb_mac_waveforms.v`: short runs of rules A, B, C and one transient with N = 4,
+  checked and dumped to `build/waveforms.vcd` for the README figures.
 - `tb_mac_campaign.v`: see below. It also checks itself: the transient counts
   must equal the numbers that follow from the rules, and stuck-at and sum faults
   must never be detected.

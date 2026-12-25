@@ -3,7 +3,7 @@
 // Runs MODE 0 to 4 with N = 1, 5 and 8 and changes "risk" at chosen moments.
 // Checks result, err, checked and the number of multiply cycles of every run.
 // Prints exactly one TB_RESULT line.
-// Written by an AI assistant. See README.md.
+// Written with an AI assistant. See README.md.
 `timescale 1ns/1ps
 
 module mac_mode_check #(

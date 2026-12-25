@@ -33,7 +33,7 @@ synth.ys:
 # synth.ys - area of one build of mac_tr, in two ways. Used by synth_area.ps1,
 # which first reads mac_tr.v and sets MODE and N.
 # Run with Yosys 0.33. The two "tee" lines save the counts for synth_area.ps1.
-# Written by an AI assistant.
+# Written with an AI assistant.
 design -save rtl
 
 # 1. Generic cells (no particular chip).

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="358" viewBox="0 0 595 358" font-family="sans-serif">
+<rect width="595" height="358" fill="#ffffff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">One transient fault in a protected run</text>
+<line x1="140" y1="42" x2="140" y2="352" stroke="#dddddd"/>
+<text x="140" y="38" text-anchor="middle" font-size="9" fill="#777">1</text>
+<line x1="180" y1="42" x2="180" y2="352" stroke="#dddddd"/>
+<text x="180" y="38" text-anchor="middle" font-size="9" fill="#777">2</text>
+<line x1="220" y1="42" x2="220" y2="352" stroke="#dddddd"/>
+<text x="220" y="38" text-anchor="middle" font-size="9" fill="#777">3</text>
+<line x1="260" y1="42" x2="260" y2="352" stroke="#dddddd"/>
+<text x="260" y="38" text-anchor="middle" font-size="9" fill="#777">4</text>
+<line x1="300" y1="42" x2="300" y2="352" stroke="#dddddd"/>
+<text x="300" y="38" text-anchor="middle" font-size="9" fill="#777">5</text>
+<line x1="340" y1="42" x2="340" y2="352" stroke="#dddddd"/>
+<text x="340" y="38" text-anchor="middle" font-size="9" fill="#777">6</text>
+<line x1="380" y1="42" x2="380" y2="352" stroke="#dddddd"/>
+<text x="380" y="38" text-anchor="middle" font-size="9" fill="#777">7</text>
+<line x1="420" y1="42" x2="420" y2="352" stroke="#dddddd"/>
+<text x="420" y="38" text-anchor="middle" font-size="9" fill="#777">8</text>
+<line x1="460" y1="42" x2="460" y2="352" stroke="#dddddd"/>
+<text x="460" y="38" text-anchor="middle" font-size="9" fill="#777">9</text>
+<line x1="500" y1="42" x2="500" y2="352" stroke="#dddddd"/>
+<text x="500" y="38" text-anchor="middle" font-size="9" fill="#777">10</text>
+<line x1="540" y1="42" x2="540" y2="352" stroke="#dddddd"/>
+<text x="540" y="38" text-anchor="middle" font-size="9" fill="#777">11</text>
+<text x="10" y="63" font-size="12">clk</text>
+<path d="M120 68 L140 68 L140 50 L160 50 L160 68 L180 68 L180 50 L200 50 L200 68 L220 68 L220 50 L240 50 L240 68 L260 68 L260 50 L280 50 L280 68 L300 68 L300 50 L320 50 L320 68 L340 68 L340 50 L360 50 L360 68 L380 68 L380 50 L400 50 L400 68 L420 68 L420 50 L440 50 L440 68 L460 68 L460 50 L480 50 L480 68 L500 68 L500 50 L520 50 L520 68 L540 68 L540 50 L560 50 L560 68 L580 68" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="93" font-size="12">start</text>
+<path d="M120 98 L160 98 L160 80 L200 80 L200 98 L580 98" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="123" font-size="12">state</text>
+<path d="M120 119 L123 110 L177 110 L180 119 L177 128 L123 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="150" y="123" text-anchor="middle" font-size="10">IDLE</text>
+<path d="M180 119 L183 110 L217 110 L220 119 L217 128 L183 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="200" y="123" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M220 119 L223 110 L257 110 L260 119 L257 128 L223 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="240" y="123" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M260 119 L263 110 L297 110 L300 119 L297 128 L263 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="280" y="123" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M300 119 L303 110 L337 110 L340 119 L337 128 L303 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="320" y="123" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M340 119 L343 110 L377 110 L380 119 L377 128 L343 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="360" y="123" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M380 119 L383 110 L417 110 L420 119 L417 128 L383 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="400" y="123" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M420 119 L423 110 L457 110 L460 119 L457 128 L423 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="440" y="123" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M460 119 L463 110 L497 110 L500 119 L497 128 L463 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="480" y="123" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M500 119 L503 110 L537 110 L540 119 L537 128 L503 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="520" y="123" text-anchor="middle" font-size="10">DONE</text>
+<path d="M540 119 L543 110 L577 110 L580 119 L577 128 L543 128 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="560" y="123" text-anchor="middle" font-size="10">IDLE</text>
+<text x="10" y="153" font-size="12">idx (pair)</text>
+<path d="M120 149 L123 140 L257 140 L260 149 L257 158 L123 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="190" y="153" text-anchor="middle" font-size="10">0</text>
+<path d="M260 149 L263 140 L337 140 L340 149 L337 158 L263 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="153" text-anchor="middle" font-size="10">1</text>
+<path d="M340 149 L343 140 L417 140 L420 149 L417 158 L343 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="380" y="153" text-anchor="middle" font-size="10">2</text>
+<path d="M420 149 L423 140 L577 140 L580 149 L577 158 L423 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="500" y="153" text-anchor="middle" font-size="10">3</text>
+<text x="10" y="183" font-size="12">injected fault</text>
+<path d="M120 179 L123 170 L277 170 L280 179 L277 188 L123 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="200" y="183" text-anchor="middle" font-size="10">-</text>
+<path d="M280 179 L283 170 L317 170 L320 179 L317 188 L283 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="183" text-anchor="middle" font-size="10">bit 4</text>
+<path d="M320 179 L323 170 L577 170 L580 179 L577 188 L323 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="450" y="183" text-anchor="middle" font-size="10">-</text>
+<text x="10" y="213" font-size="12">product</text>
+<path d="M120 209 L123 200 L257 200 L260 209 L257 218 L123 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="190" y="213" text-anchor="middle" font-size="10">6</text>
+<path d="M260 209 L263 200 L277 200 L280 209 L277 218 L263 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="270" y="213" text-anchor="middle" font-size="10">8</text>
+<path d="M280 209 L283 200 L317 200 L320 209 L317 218 L283 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="213" text-anchor="middle" font-size="10">24</text>
+<path d="M320 209 L323 200 L337 200 L340 209 L337 218 L323 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="330" y="213" text-anchor="middle" font-size="10">8</text>
+<path d="M340 209 L343 200 L417 200 L420 209 L417 218 L343 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="380" y="213" text-anchor="middle" font-size="10">10</text>
+<path d="M420 209 L423 200 L577 200 L580 209 L577 218 L423 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="500" y="213" text-anchor="middle" font-size="10">12</text>
+<text x="10" y="243" font-size="12">first (stored)</text>
+<path d="M120 239 L123 230 L217 230 L220 239 L217 248 L123 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="170" y="243" text-anchor="middle" font-size="10">0</text>
+<path d="M220 239 L223 230 L297 230 L300 239 L297 248 L223 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="260" y="243" text-anchor="middle" font-size="10">6</text>
+<path d="M300 239 L303 230 L377 230 L380 239 L377 248 L303 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="340" y="243" text-anchor="middle" font-size="10">24</text>
+<path d="M380 239 L383 230 L457 230 L460 239 L457 248 L383 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="420" y="243" text-anchor="middle" font-size="10">10</text>
+<path d="M460 239 L463 230 L577 230 L580 239 L577 248 L463 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="520" y="243" text-anchor="middle" font-size="10">12</text>
+<text x="10" y="273" font-size="12">result (sum)</text>
+<path d="M120 269 L123 260 L257 260 L260 269 L257 278 L123 278 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="190" y="273" text-anchor="middle" font-size="10">0</text>
+<path d="M260 269 L263 260 L337 260 L340 269 L337 278 L263 278 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="273" text-anchor="middle" font-size="10">6</text>
+<path d="M340 269 L343 260 L417 260 L420 269 L417 278 L343 278 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="380" y="273" text-anchor="middle" font-size="10">30</text>
+<path d="M420 269 L423 260 L497 260 L500 269 L497 278 L423 278 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="460" y="273" text-anchor="middle" font-size="10">40</text>
+<path d="M500 269 L503 260 L577 260 L580 269 L577 278 L503 278 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="540" y="273" text-anchor="middle" font-size="10">52</text>
+<text x="10" y="303" font-size="12">done</text>
+<path d="M120 308 L500 308 L500 290 L540 290 L540 308 L580 308" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="333" font-size="12">err</text>
+<path d="M120 338 L340 338 L340 320 L580 320" fill="none" stroke="#d62728" stroke-width="2"/>
+</svg>

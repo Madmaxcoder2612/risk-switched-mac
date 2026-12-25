@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1115" height="358" viewBox="0 0 1115 358" font-family="sans-serif">
+<rect width="1115" height="358" fill="#ffffff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">Rule A: check from this product on</text>
+<line x1="140" y1="42" x2="140" y2="352" stroke="#dddddd"/>
+<text x="140" y="38" text-anchor="middle" font-size="9" fill="#777">1</text>
+<line x1="180" y1="42" x2="180" y2="352" stroke="#dddddd"/>
+<text x="180" y="38" text-anchor="middle" font-size="9" fill="#777">2</text>
+<line x1="220" y1="42" x2="220" y2="352" stroke="#dddddd"/>
+<text x="220" y="38" text-anchor="middle" font-size="9" fill="#777">3</text>
+<line x1="260" y1="42" x2="260" y2="352" stroke="#dddddd"/>
+<text x="260" y="38" text-anchor="middle" font-size="9" fill="#777">4</text>
+<line x1="300" y1="42" x2="300" y2="352" stroke="#dddddd"/>
+<text x="300" y="38" text-anchor="middle" font-size="9" fill="#777">5</text>
+<line x1="340" y1="42" x2="340" y2="352" stroke="#dddddd"/>
+<text x="340" y="38" text-anchor="middle" font-size="9" fill="#777">6</text>
+<line x1="380" y1="42" x2="380" y2="352" stroke="#dddddd"/>
+<text x="380" y="38" text-anchor="middle" font-size="9" fill="#777">7</text>
+<line x1="420" y1="42" x2="420" y2="352" stroke="#dddddd"/>
+<text x="420" y="38" text-anchor="middle" font-size="9" fill="#777">8</text>
+<line x1="460" y1="42" x2="460" y2="352" stroke="#dddddd"/>
+<text x="460" y="38" text-anchor="middle" font-size="9" fill="#777">9</text>
+<line x1="500" y1="42" x2="500" y2="352" stroke="#dddddd"/>
+<text x="500" y="38" text-anchor="middle" font-size="9" fill="#777">10</text>
+<line x1="540" y1="42" x2="540" y2="352" stroke="#dddddd"/>
+<text x="540" y="38" text-anchor="middle" font-size="9" fill="#777">11</text>
+<line x1="580" y1="42" x2="580" y2="352" stroke="#dddddd"/>
+<text x="580" y="38" text-anchor="middle" font-size="9" fill="#777">12</text>
+<line x1="620" y1="42" x2="620" y2="352" stroke="#dddddd"/>
+<text x="620" y="38" text-anchor="middle" font-size="9" fill="#777">13</text>
+<line x1="660" y1="42" x2="660" y2="352" stroke="#dddddd"/>
+<text x="660" y="38" text-anchor="middle" font-size="9" fill="#777">14</text>
+<line x1="700" y1="42" x2="700" y2="352" stroke="#dddddd"/>
+<text x="700" y="38" text-anchor="middle" font-size="9" fill="#777">15</text>
+<line x1="740" y1="42" x2="740" y2="352" stroke="#dddddd"/>
+<text x="740" y="38" text-anchor="middle" font-size="9" fill="#777">16</text>
+<line x1="780" y1="42" x2="780" y2="352" stroke="#dddddd"/>
+<text x="780" y="38" text-anchor="middle" font-size="9" fill="#777">17</text>
+<line x1="820" y1="42" x2="820" y2="352" stroke="#dddddd"/>
+<text x="820" y="38" text-anchor="middle" font-size="9" fill="#777">18</text>
+<line x1="860" y1="42" x2="860" y2="352" stroke="#dddddd"/>
+<text x="860" y="38" text-anchor="middle" font-size="9" fill="#777">19</text>
+<line x1="900" y1="42" x2="900" y2="352" stroke="#dddddd"/>
+<text x="900" y="38" text-anchor="middle" font-size="9" fill="#777">20</text>
+<line x1="940" y1="42" x2="940" y2="352" stroke="#dddddd"/>
+<text x="940" y="38" text-anchor="middle" font-size="9" fill="#777">21</text>
+<line x1="980" y1="42" x2="980" y2="352" stroke="#dddddd"/>
+<text x="980" y="38" text-anchor="middle" font-size="9" fill="#777">22</text>
+<line x1="1020" y1="42" x2="1020" y2="352" stroke="#dddddd"/>
+<text x="1020" y="38" text-anchor="middle" font-size="9" fill="#777">23</text>
+<line x1="1060" y1="42" x2="1060" y2="352" stroke="#dddddd"/>
+<text x="1060" y="38" text-anchor="middle" font-size="9" fill="#777">24</text>
+<text x="10" y="63" font-size="12">clk</text>
+<path d="M120 68 L140 68 L140 50 L160 50 L160 68 L180 68 L180 50 L200 50 L200 68 L220 68 L220 50 L240 50 L240 68 L260 68 L260 50 L280 50 L280 68 L300 68 L300 50 L320 50 L320 68 L340 68 L340 50 L360 50 L360 68 L380 68 L380 50 L400 50 L400 68 L420 68 L420 50 L440 50 L440 68 L460 68 L460 50 L480 50 L480 68 L500 68 L500 50 L520 50 L520 68 L540 68 L540 50 L560 50 L560 68 L580 68 L580 50 L600 50 L600 68 L620 68 L620 50 L640 50 L640 68 L660 68 L660 50 L680 50 L680 68 L700 68 L700 50 L720 50 L720 68 L740 68 L740 50 L760 50 L760 68 L780 68 L780 50 L800 50 L800 68 L820 68 L820 50 L840 50 L840 68 L860 68 L860 50 L880 50 L880 68 L900 68 L900 50 L920 50 L920 68 L940 68 L940 50 L960 50 L960 68 L980 68 L980 50 L1000 50 L1000 68 L1020 68 L1020 50 L1040 50 L1040 68 L1060 68 L1060 50 L1080 50 L1080 68 L1100 68" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="93" font-size="12">start</text>
+<path d="M120 98 L160 98 L160 80 L200 80 L200 98 L680 98 L680 80 L720 80 L720 98 L1100 98" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="123" font-size="12">risk</text>
+<path d="M120 128 L280 128 L280 110 L1100 110" fill="none" stroke="#d62728" stroke-width="2"/>
+<text x="10" y="153" font-size="12">state</text>
+<path d="M120 149 L123 140 L177 140 L180 149 L177 158 L123 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="150" y="153" text-anchor="middle" font-size="10">IDLE</text>
+<path d="M180 149 L183 140 L297 140 L300 149 L297 158 L183 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="240" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M300 149 L303 140 L337 140 L340 149 L337 158 L303 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="320" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M340 149 L343 140 L377 140 L380 149 L377 158 L343 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="360" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M380 149 L383 140 L417 140 L420 149 L417 158 L383 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="400" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M420 149 L423 140 L457 140 L460 149 L457 158 L423 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="440" y="153" text-anchor="middle" font-size="10">DONE</text>
+<path d="M460 149 L463 140 L697 140 L700 149 L697 158 L463 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="580" y="153" text-anchor="middle" font-size="10">IDLE</text>
+<path d="M700 149 L703 140 L737 140 L740 149 L737 158 L703 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="720" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M740 149 L743 140 L777 140 L780 149 L777 158 L743 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="760" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M780 149 L783 140 L817 140 L820 149 L817 158 L783 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="800" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M820 149 L823 140 L857 140 L860 149 L857 158 L823 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="840" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M860 149 L863 140 L897 140 L900 149 L897 158 L863 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="880" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M900 149 L903 140 L937 140 L940 149 L937 158 L903 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="920" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M940 149 L943 140 L977 140 L980 149 L977 158 L943 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="960" y="153" text-anchor="middle" font-size="10">MUL1</text>
+<path d="M980 149 L983 140 L1017 140 L1020 149 L1017 158 L983 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1000" y="153" text-anchor="middle" font-size="10">MUL2</text>
+<path d="M1020 149 L1023 140 L1057 140 L1060 149 L1057 158 L1023 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1040" y="153" text-anchor="middle" font-size="10">DONE</text>
+<path d="M1060 149 L1063 140 L1097 140 L1100 149 L1097 158 L1063 158 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1080" y="153" text-anchor="middle" font-size="10">IDLE</text>
+<text x="10" y="183" font-size="12">idx (pair)</text>
+<path d="M120 179 L123 170 L217 170 L220 179 L217 188 L123 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="170" y="183" text-anchor="middle" font-size="10">0</text>
+<path d="M220 179 L223 170 L257 170 L260 179 L257 188 L223 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="240" y="183" text-anchor="middle" font-size="10">1</text>
+<path d="M260 179 L263 170 L337 170 L340 179 L337 188 L263 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="183" text-anchor="middle" font-size="10">2</text>
+<path d="M340 179 L343 170 L697 170 L700 179 L697 188 L343 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="520" y="183" text-anchor="middle" font-size="10">3</text>
+<path d="M700 179 L703 170 L777 170 L780 179 L777 188 L703 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="740" y="183" text-anchor="middle" font-size="10">0</text>
+<path d="M780 179 L783 170 L857 170 L860 179 L857 188 L783 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="820" y="183" text-anchor="middle" font-size="10">1</text>
+<path d="M860 179 L863 170 L937 170 L940 179 L937 188 L863 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="900" y="183" text-anchor="middle" font-size="10">2</text>
+<path d="M940 179 L943 170 L1097 170 L1100 179 L1097 188 L943 188 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1020" y="183" text-anchor="middle" font-size="10">3</text>
+<text x="10" y="213" font-size="12">product</text>
+<path d="M120 209 L123 200 L217 200 L220 209 L217 218 L123 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="170" y="213" text-anchor="middle" font-size="10">6</text>
+<path d="M220 209 L223 200 L257 200 L260 209 L257 218 L223 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="240" y="213" text-anchor="middle" font-size="10">8</text>
+<path d="M260 209 L263 200 L337 200 L340 209 L337 218 L263 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="213" text-anchor="middle" font-size="10">10</text>
+<path d="M340 209 L343 200 L697 200 L700 209 L697 218 L343 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="520" y="213" text-anchor="middle" font-size="10">12</text>
+<path d="M700 209 L703 200 L777 200 L780 209 L777 218 L703 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="740" y="213" text-anchor="middle" font-size="10">6</text>
+<path d="M780 209 L783 200 L857 200 L860 209 L857 218 L783 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="820" y="213" text-anchor="middle" font-size="10">8</text>
+<path d="M860 209 L863 200 L937 200 L940 209 L937 218 L863 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="900" y="213" text-anchor="middle" font-size="10">10</text>
+<path d="M940 209 L943 200 L1097 200 L1100 209 L1097 218 L943 218 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1020" y="213" text-anchor="middle" font-size="10">12</text>
+<text x="10" y="243" font-size="12">result (sum)</text>
+<path d="M120 239 L123 230 L217 230 L220 239 L217 248 L123 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="170" y="243" text-anchor="middle" font-size="10">0</text>
+<path d="M220 239 L223 230 L257 230 L260 239 L257 248 L223 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="240" y="243" text-anchor="middle" font-size="10">6</text>
+<path d="M260 239 L263 230 L337 230 L340 239 L337 248 L263 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="300" y="243" text-anchor="middle" font-size="10">14</text>
+<path d="M340 239 L343 230 L417 230 L420 239 L417 248 L343 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="380" y="243" text-anchor="middle" font-size="10">24</text>
+<path d="M420 239 L423 230 L697 230 L700 239 L697 248 L423 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="560" y="243" text-anchor="middle" font-size="10">36</text>
+<path d="M700 239 L703 230 L777 230 L780 239 L777 248 L703 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="740" y="243" text-anchor="middle" font-size="10">0</text>
+<path d="M780 239 L783 230 L857 230 L860 239 L857 248 L783 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="820" y="243" text-anchor="middle" font-size="10">6</text>
+<path d="M860 239 L863 230 L937 230 L940 239 L937 248 L863 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="900" y="243" text-anchor="middle" font-size="10">14</text>
+<path d="M940 239 L943 230 L1017 230 L1020 239 L1017 248 L943 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="980" y="243" text-anchor="middle" font-size="10">24</text>
+<path d="M1020 239 L1023 230 L1097 230 L1100 239 L1097 248 L1023 248 Z" fill="#f4f4f4" stroke="#555"/>
+<text x="1060" y="243" text-anchor="middle" font-size="10">36</text>
+<text x="10" y="273" font-size="12">done</text>
+<path d="M120 278 L420 278 L420 260 L460 260 L460 278 L1020 278 L1020 260 L1060 260 L1060 278 L1100 278" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="303" font-size="12">checked</text>
+<path d="M120 308 L1020 308 L1020 290 L1100 290" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<text x="10" y="333" font-size="12">err</text>
+<path d="M120 338 L1100 338" fill="none" stroke="#d62728" stroke-width="2"/>
+</svg>

@@ -3,7 +3,7 @@
 [![CI](https://github.com/Madmaxcoder2612/risk-switched-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/Madmaxcoder2612/risk-switched-mac/actions/workflows/ci.yml)
 [![Verilog-2005](https://img.shields.io/badge/Verilog-2005-blue)](mac_tr.v)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Status: simulation study](https://img.shields.io/badge/status-simulation%20study-orange)](#limitations)
+[![Status: complete (simulation study)](https://img.shields.io/badge/status-complete%20%28simulation%20study%29-brightgreen)](#limitations)
 
 A small multiply-accumulate (MAC) unit in Verilog that can protect a run by computing each product twice and comparing the two. It computes `result = a[0]*b[0] + ... + a[N-1]*b[N-1]` with signed 8-bit numbers.
 
@@ -15,12 +15,13 @@ The question: **when the risk level rises in the middle of a run, what should th
 
 - [The idea](#the-idea)
 - [Results at a glance](#results-at-a-glance)
+- [Waveforms](#waveforms)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Repository layout](#repository-layout)
-- [Who wrote this](#who-wrote-this)
 - [Limitations](#limitations)
 - [Next steps](#next-steps)
+- [AI use](#ai-use)
 - [License](#license)
 
 ## The idea
@@ -72,6 +73,32 @@ Risk rises at product 1, 2 or 3 of 4 and stays high. Cycles are for **two back-t
 
 Fault campaign: N = 4, 4 seeded operand sets, 149112 trials. All tables: [fault summary](results/fault_summary.md), [tests and campaign](docs/testing.md), [area](docs/area.md). The area counts do **not** give a cost of protection; see the area notes.
 
+## Waveforms
+
+Drawn by [tools/waveforms.py](tools/waveforms.py) from the simulator's own VCD file (N = 4, pairs 3x2, 4x2, 5x2, 6x2, sum 36). The numbers along the top count rising clock edges. In the three rule figures, `risk` rises at product 2 of the first run and stays high; they share one time axis. Run 2 starts at the same moment in all three, so rules A and B wait in `IDLE` for rule C. That gap is only the testbench and is not part of their cost.
+
+![Waveform of rule A](docs/figures/waveform_rule_a.svg)
+
+*Rule A: the first two products are added unchecked, then every product is computed twice. `checked` stays low for that run.*
+
+![Waveform of rule B](docs/figures/waveform_rule_b.svg)
+
+*Rule B: the first run finishes unchecked and fast, and the second run is checked. Here `risk` is still high in run 2; that rule B also remembers a short pulse is tested in `tb_mac_modes.v`.*
+
+![Waveform of rule C](docs/figures/waveform_rule_c.svg)
+
+*Rule C: when `risk` rises, the sum goes back to 0 and the run starts again with every product checked, so this run takes longest.*
+
+![Waveform of a transient fault](docs/figures/waveform_transient.svg)
+
+*One bit of one product is flipped (8 becomes 24). The second computation disagrees and `err` goes high, but the stored wrong value is still added: the result is 52 instead of 36. `product` reads 8, 24, 8 within one pair because the testbench switches the fault on and off at the falling clock edge.*
+
+To look at the signals yourself, run the checks and open the file in [GTKWave](https://gtkwave.sourceforge.net/):
+
+```bash
+gtkwave build/waveforms.vcd
+```
+
 ## Quick start
 
 ```bash
@@ -95,13 +122,14 @@ powershell -ExecutionPolicy Bypass -File run_all.ps1
 Both run the same checks and end with:
 
 ```text
-ALL PASS (12/12)
+ALL PASS (13/13)
 ```
 
-They rewrite `results/fault_summary.md`; other output goes to `build/`. To redraw the figure from the results:
+They rewrite `results/fault_summary.md`; other output goes to `build/`. To redraw the figures from the results and the waveforms:
 
 ```bash
 python3 tools/figures.py
+python3 tools/waveforms.py
 ```
 
 Optional area count on Windows, with Yosys in WSL (run with 0.33):
@@ -119,32 +147,30 @@ powershell -ExecutionPolicy Bypass -File synth_area.ps1
 | [tb_mac_faults.v](tb_mac_faults.v) | More fault cases (`MODE` 0 and 1) |
 | [tb_mac_modes.v](tb_mac_modes.v) | When each of the five builds switches protection on |
 | [tb_mac_campaign.v](tb_mac_campaign.v) | Fault campaign over all five builds, writes a CSV and the tables |
+| [tb_mac_waveforms.v](tb_mac_waveforms.v) | Short runs of rules A, B, C and one transient, dumps the VCD |
 | [mac_harness.vh](mac_harness.vh) | Signals and helper tasks shared by two testbenches |
 | [run_all.py](run_all.py), [run_all.ps1](run_all.ps1) | Compile with `-g2005 -Wall` (a warning fails), run all checks, write the summary |
 | [tools/figures.py](tools/figures.py) | Draws the figure from the fault summary |
+| [tools/waveforms.py](tools/waveforms.py) | Draws the waveform figures from the VCD |
 | [synth.ys](synth.ys), [synth_area.ps1](synth_area.ps1) | Area count with Yosys, writes the area summary |
 
-GitHub Actions runs `run_all.py` and `tools/figures.py` on every push to `main` and on pull requests, and fails if the committed fault summary or figure is out of date. It does not run Yosys.
+GitHub Actions runs `run_all.py`, `tools/figures.py` and `tools/waveforms.py` on every push to `main` and on pull requests, and fails if the committed fault summary or figures are out of date. It does not run Yosys.
 
 ## Repository layout
 
 ```text
 .
 ├── mac_tr.v               The design
-├── tb_mac_*.v             Four testbenches
+├── tb_mac_*.v             Five testbenches
 ├── mac_harness.vh         Shared testbench code
 ├── run_all.py, .ps1       Run all checks (Linux, Windows)
 ├── synth.ys, synth_area.ps1   Area count with Yosys
-├── tools/                 Figure script
+├── tools/                 Figure scripts
 ├── results/               Generated fault and area summaries
 ├── docs/                  Design, tests, area, related work
-│   └── figures/           Generated figure
+│   └── figures/           Generated figures
 └── .github/workflows/     CI
 ```
-
-## Who wrote this
-
-All code in this repository (Verilog, scripts, synthesis files, CI) and the documentation were written and debugged by an AI assistant. The repository owner is to review and analyse them. **analysis: pending**
 
 ## Limitations
 
@@ -162,17 +188,21 @@ All code in this repository (Verilog, scripts, synthesis files, CI) and the docu
 - **The area counts give no cost of protection** ([why](docs/area.md)).
 - Much of the behaviour can be predicted by hand; the simulation checks it.
 
-Repeating a computation to detect faults, and switching protection at run time, are existing work. See [related work](docs/related-work.md), which the owner has not read.
+Repeating a computation to detect faults, and switching protection at run time, are existing work. See [related work](docs/related-work.md).
 
 ## Next steps
 
 Ideas, none of them built:
 
-1. The repository owner's own analysis of the code.
-2. Add fault trials with one-cycle risk pulses, so that the campaign tests rule B's memory.
-3. Simulate the synthesised netlist.
-4. Find out why the area counts do not follow the amount of protection.
-5. Repeat the campaign for other values of N.
+1. Add fault trials with one-cycle risk pulses, so that the campaign tests rule B's memory.
+2. Simulate the synthesised netlist.
+3. Find out why the area counts do not follow the amount of protection.
+4. Repeat the campaign for other values of N.
+
+## AI use
+
+Topic direction (context-aware, risk-based hardware protection) by Abhishek Vijay Potekar. The code,
+tests and documentation were written by an AI assistant, which also helped shape the design.
 
 ## License
 

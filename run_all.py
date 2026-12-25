@@ -4,7 +4,7 @@
 
 Run on Linux (needs iverilog and vvp):   python3 run_all.py
 Exit code 0 = everything passed, 1 = something failed.
-Written by an AI assistant.
+Written with an AI assistant.
 """
 import os
 import re
@@ -90,7 +90,7 @@ def main():
     #    Each must print exactly one TB_RESULT line, and it must say PASS.
     #    mac_campaign is the long one.
     campaign_lines = None
-    for name in ["mac_basic", "mac_faults", "mac_modes", "mac_campaign"]:
+    for name in ["mac_basic", "mac_faults", "mac_modes", "mac_waveforms", "mac_campaign"]:
         ok = compiles(["-DFAULT_INJ", "-s", f"tb_{name}", "-o", f"build/tb_{name}.vvp",
                        "mac_tr.v", f"tb_{name}.v"])
         if ok:
