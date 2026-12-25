@@ -99,6 +99,26 @@ To look at the signals yourself, run the checks and open the file in [GTKWave](h
 gtkwave build/waveforms.vcd
 ```
 
+### The same runs in GTKWave
+
+These are screenshots from GTKWave, taken by the repository owner from `build/waveforms.vcd` and cropped. The drawn figures above are annotated versions of the same simulation. In GTKWave, `result` is shown in hexadecimal (`00024` = 36) and `idx` in binary, and the red at the start is the undefined value before reset. In run 1 rule A takes 6 multiply cycles, rule B 4 and rule C 11; run 2 takes 8 in all three. The PNG files are manual captures, so CI does not regenerate or check them.
+
+![GTKWave screenshot of rule A](docs/figures/gtkwave_rule_a.png)
+
+*Rule A in GTKWave: run 1 takes 6 multiply cycles and ends with `checked` low; run 2 is checked.*
+
+<br>
+
+![GTKWave screenshot of rule B](docs/figures/gtkwave_rule_b.png)
+
+*Rule B in GTKWave: run 1 finishes unchecked after 4 multiply cycles; run 2 takes 8 and is checked.*
+
+<br>
+
+![GTKWave screenshot of rule C](docs/figures/gtkwave_rule_c.png)
+
+*Rule C in GTKWave: `idx` and `result` go back to 0 when the run restarts, so run 1 takes 11 multiply cycles.*
+
 ## Quick start
 
 ```bash
@@ -152,6 +172,7 @@ powershell -ExecutionPolicy Bypass -File synth_area.ps1
 | [run_all.py](run_all.py), [run_all.ps1](run_all.ps1) | Compile with `-g2005 -Wall` (a warning fails), run all checks, write the summary |
 | [tools/figures.py](tools/figures.py) | Draws the figure from the fault summary |
 | [tools/waveforms.py](tools/waveforms.py) | Draws the waveform figures from the VCD |
+| [docs/figures/](docs/figures) `gtkwave_rule_*.png` | GTKWave screenshots, captured by hand |
 | [synth.ys](synth.ys), [synth_area.ps1](synth_area.ps1) | Area count with Yosys, writes the area summary |
 
 GitHub Actions runs `run_all.py`, `tools/figures.py` and `tools/waveforms.py` on every push to `main` and on pull requests, and fails if the committed fault summary or figures are out of date. It does not run Yosys.
@@ -168,7 +189,7 @@ GitHub Actions runs `run_all.py`, `tools/figures.py` and `tools/waveforms.py` on
 ├── tools/                 Figure scripts
 ├── results/               Generated fault and area summaries
 ├── docs/                  Design, tests, area, related work
-│   └── figures/           Generated figures
+│   └── figures/           Generated SVG figures, GTKWave screenshots
 └── .github/workflows/     CI
 ```
 
