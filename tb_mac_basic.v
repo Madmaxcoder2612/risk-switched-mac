@@ -2,7 +2,7 @@
 // tb_mac_basic.v - self-checking testbench for mac_tr, MODE 0 and 1, N = 8 and 1
 // (plus MODE 1 with N = 5, a size that is not a power of two).
 // Must be compiled with -DFAULT_INJ. Prints exactly one TB_RESULT line.
-// Written by an AI assistant (Claude). See README.md.
+// Written by an AI assistant. See README.md.
 `timescale 1ns/1ps
 
 // One copy of the design together with everything that tests it.

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Fixed image: the committed results name the simulator version it provides.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile, test and run the fault campaign
+        run: python3 run_all.py
+
+      - name: Draw the figure from the measured results
+        run: python3 tools/figures.py
+
+      - name: Committed results and figure are up to date
+        run: git diff --exit-code -- results/ docs/figures/

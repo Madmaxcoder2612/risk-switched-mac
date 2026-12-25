@@ -2,7 +2,7 @@
 // mac_harness.vh - the part both testbenches share: the signals, one copy of the
 // design, the operand memory and the helper tasks. It is pasted by `include into
 // a module that has the parameters MODE and N and the input clk.
-// Written by an AI assistant (Claude). See README.md.
+// Written by an AI assistant. See README.md.
 
     localparam CYCLES = (MODE == 1) ? 2 * N : N;    // expected multiply cycles
     localparam K      = (N > 3) ? 3 : 0;            // pair hit by the transient fault

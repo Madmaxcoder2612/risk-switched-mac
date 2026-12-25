@@ -11,7 +11,7 @@
 // In rules A, B and C, risk seen at the first product protects the whole run.
 // "risk" is looked at only in state MUL1.
 //
-// Written by an AI assistant (Claude). See README.md.
+// Written by an AI assistant. See README.md.
 `timescale 1ns/1ps
 
 module mac_tr #(

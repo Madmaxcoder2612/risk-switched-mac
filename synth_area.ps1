@@ -3,7 +3,7 @@
 # Run:  powershell -ExecutionPolicy Bypass -File synth_area.ps1
 # Writes results/area_summary.md; full Yosys logs go to build/.
 # Not part of run_all.ps1. Installs nothing.
-# Written by an AI assistant (Claude).
+# Written by an AI assistant.
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 $exitCode = 1
