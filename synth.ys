@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# synth.ys - area of one build of mac_tr, in two ways. Used by synth_area.ps1,
+# which first reads mac_tr.v and sets MODE and N.
+# Run with Yosys 0.33. The two "tee" lines save the counts for synth_area.ps1.
+# Written by an AI assistant (Claude).
+design -save rtl
+
+# 1. Generic cells (no particular chip).
+synth -top mac_tr -flatten
+tee -o build/stat_generic.txt stat
+
+# 2. One named target: Lattice iCE40. DSP mapping stays off (no -dsp option),
+#    so the multiplier is built from logic cells and is counted.
+design -load rtl
+synth_ice40 -top mac_tr
+tee -o build/stat_ice40.txt stat
