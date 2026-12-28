@@ -18,16 +18,18 @@
 - `tb_mac_waveforms.v`: short runs of rules A, B, C and one transient with N = 4,
   checked and dumped to `build/waveforms.vcd` for the README figures.
 - `tb_mac_campaign.v`: see below. It also checks itself: the transient counts
-  must equal the numbers that follow from the rules, and stuck-at and sum faults
-  must never be detected.
+  must equal the numbers that follow from the rules (for pulse trials, in each
+  run separately), and stuck-at and sum faults must never be detected.
 
 ## Fault campaign
 
-N = 4, 4 seeded operand sets, 149112 trials. One trial is two back-to-back runs
-on the same operands with one fault. Risk rises at product 0, 1, 2, 3 or never,
-and then stays high through run 2. Run 2 is therefore protected under rule B by
-its own risk too: the campaign does **not** test rule B's memory
-(`tb_mac_modes.v` does).
+N = 4, 4 seeded operand sets, 259920 trials: 149112 with risk held or never and
+110808 with a one-cycle pulse. One trial is two back-to-back runs on the same
+operands with one fault. Risk rises at product 0, 1, 2, 3 or never. Once it
+rises, it either stays high through run 2, or is high for one cycle of run 1
+only (a pulse). With risk held, rule B's run 2 is protected by its own risk too, so
+within this campaign only the pulse trials test rule B's memory
+(`tb_mac_modes.v` tests it too).
 
 | Fault | Meaning |
 |---|---|
@@ -49,7 +51,7 @@ Every percentage is a share of that build's own trials for that case. The
 denominator differs from build to build (longer runs give more trials), so equal
 percentages do not mean equal counts.
 
-### Single transient: silent share, by the product at which risk rises
+### Single transient: silent share, by the product at which risk rises (risk stays high)
 
 | Build | product 0 | product 1 | product 2 | product 3 | never |
 |---|---|---|---|---|---|
@@ -58,6 +60,23 @@ percentages do not mean equal counts.
 | rule A | 0.0% | 6.7% | 14.3% | 23.1% | 100.0% |
 | rule B | 0.0% | 33.3% | 33.3% | 33.3% | 100.0% |
 | rule C | 0.0% | 0.0% | 0.0% | 0.0% | 100.0% |
+
+### Single transient with a one-cycle risk pulse: silent share, by the run that has the fault
+
+The pulse is in run 1 only, so run 2 has no risk.
+
+| Build | run with the fault | product 0 | product 1 | product 2 | product 3 |
+|---|---|---|---|---|---|
+| never | 1 | 100.0% | 100.0% | 100.0% | 100.0% |
+| never | 2 | 100.0% | 100.0% | 100.0% | 100.0% |
+| always | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
+| always | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
+| rule A | 1 | 0.0% | 14.3% | 33.3% | 60.0% |
+| rule A | 2 | 100.0% | 100.0% | 100.0% | 100.0% |
+| rule B | 1 | 0.0% | 100.0% | 100.0% | 100.0% |
+| rule B | 2 | 100.0% | 0.0% | 0.0% | 0.0% |
+| rule C | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
+| rule C | 2 | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ### Multiply cycles of two back-to-back runs without a fault
 
@@ -81,15 +100,17 @@ Risk is high for one cycle of run 1 only:
 | rule B | 12 | 12 | 12 | 12 | 8 |
 | rule C | 12 | 14 | 15 | 16 | 8 |
 
-The trade-off when risk rises at product 1 to 3 and stays high (the case the
-campaign measures), in cycles over two back-to-back runs: rule A takes 13 to 15
+The trade-off when risk rises at product 1 to 3 and stays high (the case in
+the README table), in cycles over two back-to-back runs: rule A takes 13 to 15
 and leaves 6.7% to 23.1% of single transients silent. Rule B takes 12 and leaves
 33.3% silent. Rule C takes 18 to 20, more than always protected (16), and leaves
 none silent.
 
 Half of the detected single transients still give a wrong result: the fault is
 flagged, not corrected. Counts, pooled numbers, the other fault kinds and
-latency are in [`results/fault_summary.md`](../results/fault_summary.md).
+latency are in [`results/fault_summary.md`](../results/fault_summary.md). There,
+the other fault kinds, the pooled numbers and the latency tables cover held or
+never risk only.
 
 The full list of trials is `build/fault_campaign.csv` (not kept in version
 control; `run_all.ps1` and `run_all.py` recreate it).

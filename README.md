@@ -67,11 +67,12 @@ Risk rises at product 1, 2 or 3 of 4 and stays high. Cycles are for **two back-t
 
 - When risk stays high, rule C leaves no single transient silent here, but takes more cycles than always being protected.
 - When risk stays high, rule B is the fastest of the three rules and leaves the most silent.
-- With a risk pulse of one cycle the order changes: rule A takes 9 to 11 cycles, rule B 12 and rule C 14 to 16. Then A is the fastest, and C no longer exceeds always protected (16). Faults were not tested with pulses ([cycle tables](docs/testing.md)).
+- With a risk pulse of one cycle the order changes: rule A takes 9 to 11 cycles, rule B 12 and rule C 14 to 16. Then A is the fastest, and C no longer exceeds always protected (16) ([cycle tables](docs/testing.md)).
+- With such a pulse at product 1, 2 or 3, rule B leaves every single transient in the run with the risk (run 1) silent and none in the next run. Rules A and C leave every one in the next run silent, because that run had no risk. In the run with the risk, rule A leaves 14.3% to 60.0% silent and rule C none ([fault summary](results/fault_summary.md)). These shares are per run; the table above counts both runs together.
 - **Detection is not correction:** half of the detected single transients still give a wrong result.
 - The percentages of different builds have different denominators, because longer runs give more trials.
 
-Fault campaign: N = 4, 4 seeded operand sets, 149112 trials. All tables: [fault summary](results/fault_summary.md), [tests and campaign](docs/testing.md), [area](docs/area.md). The area counts do **not** give a cost of protection; see the area notes.
+Fault campaign: N = 4, 4 seeded operand sets, 259920 trials (149112 with risk held or never, 110808 with a one-cycle pulse). For pulses, only single transients are tabulated; the other fault kinds are in the CSV that `run_all` creates. All tables: [fault summary](results/fault_summary.md), [tests and campaign](docs/testing.md), [area](docs/area.md). The area counts do **not** give a cost of protection; see the area notes.
 
 ## Waveforms
 
@@ -83,7 +84,7 @@ Drawn by [tools/waveforms.py](tools/waveforms.py) from the simulator's own VCD f
 
 ![Waveform of rule B](docs/figures/waveform_rule_b.svg)
 
-*Rule B: the first run finishes unchecked and fast, and the second run is checked. Here `risk` is still high in run 2; that rule B also remembers a short pulse is tested in `tb_mac_modes.v`.*
+*Rule B: the first run finishes unchecked and fast, and the second run is checked. Here `risk` is still high in run 2; that rule B also remembers a short pulse is tested in `tb_mac_modes.v` and in the fault campaign.*
 
 ![Waveform of rule C](docs/figures/waveform_rule_c.svg)
 
@@ -203,8 +204,7 @@ GitHub Actions runs `run_all.py`, `tools/figures.py` and `tools/waveforms.py` on
 - A flipped bit in the sum register is silent (unless rule C discards it).
 - A wrong operand that is the same in both multiplications is silent.
 - A flipped bit in the stored first product is detected, but the damaged value is added.
-- **Narrow campaign:** N = 4, 4 operand sets, one fault per trial, masking depends on the data. Risk stays high once it has risen; one-cycle pulses are tested for timing only.
-- **The campaign does not test rule B's memory** of a risk (`tb_mac_modes.v` does).
+- **Narrow campaign:** N = 4, 4 operand sets, one fault per trial, masking depends on the data. Risk either stays high once it has risen or is one pulse of one cycle in run 1; other shapes are not in the campaign.
 - The storage that holds the N operand pairs belongs to the source, outside the design and outside the area counts.
 - **The area counts give no cost of protection** ([why](docs/area.md)).
 - Much of the behaviour can be predicted by hand; the simulation checks it.
@@ -215,10 +215,9 @@ Repeating a computation to detect faults, and switching protection at run time, 
 
 Ideas, none of them built:
 
-1. Add fault trials with one-cycle risk pulses, so that the campaign tests rule B's memory.
-2. Simulate the synthesised netlist.
-3. Find out why the area counts do not follow the amount of protection.
-4. Repeat the campaign for other values of N.
+1. Simulate the synthesised netlist.
+2. Find out why the area counts do not follow the amount of protection.
+3. Repeat the campaign for other values of N.
 
 ## AI use
 
