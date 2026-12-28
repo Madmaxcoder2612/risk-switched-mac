@@ -3,9 +3,12 @@
 //
 // One "trial" is: reset, two back-to-back runs on the same operands, one fault.
 // Faults are tried in every multiply cycle of both runs and in every bit, for
-// every moment at which risk can rise (product 0 to 3, or never). Exceptions:
-// a stuck-at fault is present the whole time, and a double transient never
-// starts in the last cycle of a run (it needs two cycles of the same run).
+// every moment at which risk can rise (product 0 to 3, or never). Risk then
+// either stays high ("held") or is high for one cycle of run 1 ("pulse").
+// Exceptions: a stuck-at fault is present the whole time, and a double transient
+// never starts in the last cycle of a run (it needs two cycles of the same run).
+// Held and pulse trials are counted apart. The fault-kind, risk-point and
+// latency tables use held or never only; pulse trials have their own table.
 // Writes build/fault_campaign.csv (one line per trial) and build/fault_tables.md.
 // Must be compiled with -DFAULT_INJ. Prints exactly one TB_RESULT line.
 // Written with an AI assistant. See README.md.
@@ -52,6 +55,7 @@ module mac_campaign #(
     integer fd;                     // CSV file
 
     integer count [0:124];          // [fault kind*25 + risk point*5 + outcome]
+    integer pulse_count [0:249];    // pulse trials: [run*125 + the same index]
     integer lat_sum [0:4];          // detection latency per fault kind
     integer lat_n   [0:4];
     integer lat_max [0:4];
@@ -193,15 +197,16 @@ module mac_campaign #(
                 expect_true(outcome == MASKED, "no fault: right result, no err");
             end else begin
                 i = kind * 25 + rk * 5 + outcome;
-                count[i] = count[i] + 1;
-                if (detected) begin
+                if (pulse) pulse_count[frun * 125 + i] = pulse_count[frun * 125 + i] + 1;
+                else       count[i] = count[i] + 1;
+                if (detected && !pulse) begin
                     lat_sum[kind] = lat_sum[kind] + latency;
                     lat_n[kind]   = lat_n[kind] + 1;
                     if (latency > lat_max[kind]) lat_max[kind] = latency;
                 end
                 $fwrite(fd, "%0s,%0d,%0s,", build_name(MODE), set, kind_name(kind));
-                if (rk == NO_RISK) $fwrite(fd, "none,");
-                else               $fwrite(fd, "%0d,", rk);
+                if (rk == NO_RISK) $fwrite(fd, "none,none,");
+                else               $fwrite(fd, "%0d,%0s,", rk, pulse ? "pulse" : "held");
                 if (kind == STUCK) $fwrite(fd, ",,");   // present the whole time
                 else               $fwrite(fd, "%0d,%0d,", frun + 1, fcyc);
                 $fwrite(fd, "%0d,", bit_no);
@@ -215,12 +220,43 @@ module mac_campaign #(
         end
     endtask
 
+    // ---- all faults for one operand set and one risk shape -----------------
+    task faults_at(input integer set, input integer rk, input pulse);
+        integer r, c, bit_no, target, len1, len2, flen;
+        begin
+            // Fault-free first: how long are the two runs?
+            trial(set, CLEAN, rk, pulse, 0, 0, 0, 0);
+            len1 = len[0];
+            len2 = len[1];
+
+            for (r = 0; r < 2; r = r + 1) begin
+                flen = (r == 0) ? len1 : len2;
+                for (c = 0; c < flen; c = c + 1) begin
+                    for (bit_no = 0; bit_no < 16; bit_no = bit_no + 1) begin
+                        trial(set, TRANSIENT, rk, pulse, r, c, bit_no, 0);
+                        if (c < flen - 1)
+                            trial(set, DOUBLE, rk, pulse, r, c, bit_no, 0);
+                    end
+                    for (bit_no = 0; bit_no < 18; bit_no = bit_no + 1)
+                        trial(set, SUMFLIP, rk, pulse, r, c, bit_no, 0);
+                    for (target = 0; target < 2 * N; target = target + 1)
+                        for (bit_no = 0; bit_no < 8; bit_no = bit_no + 1)
+                            trial(set, OPERAND, rk, pulse, r, c, bit_no, target);
+                end
+            end
+            for (bit_no = 0; bit_no < 16; bit_no = bit_no + 1)
+                for (target = 0; target < 2; target = target + 1)
+                    trial(set, STUCK, rk, pulse, 0, 0, bit_no, target);
+        end
+    endtask
+
     // ---- the whole campaign for this build ---------------------------------
     task run_campaign(input integer csv);
-        integer i, s, rk, r, c, bit_no, target, seed, len1, len2, flen;
+        integer i, s, rk, seed;
         begin
             fd = csv;
             for (i = 0; i < 125; i = i + 1) count[i] = 0;
+            for (i = 0; i < 250; i = i + 1) pulse_count[i] = 0;
             for (i = 0; i < 5; i = i + 1) begin
                 lat_sum[i] = 0; lat_n[i] = 0; lat_max[i] = 0;
             end
@@ -231,33 +267,12 @@ module mac_campaign #(
             end
 
             for (s = 0; s < SETS; s = s + 1) begin
-                for (rk = 0; rk <= NO_RISK; rk = rk + 1) begin
-                    // Fault-free first: how long are the two runs?
-                    trial(s, CLEAN, rk, 1'b0, 0, 0, 0, 0);
-                    len1 = len[0];
-                    len2 = len[1];
-
-                    for (r = 0; r < 2; r = r + 1) begin
-                        flen = (r == 0) ? len1 : len2;
-                        for (c = 0; c < flen; c = c + 1) begin
-                            for (bit_no = 0; bit_no < 16; bit_no = bit_no + 1) begin
-                                trial(s, TRANSIENT, rk, 1'b0, r, c, bit_no, 0);
-                                if (c < flen - 1)
-                                    trial(s, DOUBLE, rk, 1'b0, r, c, bit_no, 0);
-                            end
-                            for (bit_no = 0; bit_no < 18; bit_no = bit_no + 1)
-                                trial(s, SUMFLIP, rk, 1'b0, r, c, bit_no, 0);
-                            for (target = 0; target < 2 * N; target = target + 1)
-                                for (bit_no = 0; bit_no < 8; bit_no = bit_no + 1)
-                                    trial(s, OPERAND, rk, 1'b0, r, c, bit_no, target);
-                        end
-                    end
-                    for (bit_no = 0; bit_no < 16; bit_no = bit_no + 1)
-                        for (target = 0; target < 2; target = target + 1)
-                            trial(s, STUCK, rk, 1'b0, 0, 0, bit_no, target);
-                end
+                // held or never, then a one-cycle pulse (there is no "never" pulse)
+                for (rk = 0; rk <= NO_RISK; rk = rk + 1) faults_at(s, rk, 1'b0);
+                for (rk = 0; rk <  NO_RISK; rk = rk + 1) faults_at(s, rk, 1'b1);
             end
             check_counts;
+            check_pulse_counts;
         end
     endtask
 
@@ -306,6 +321,50 @@ module mac_campaign #(
         end
     endtask
 
+    // The same kind of check for the pulse trials, separately for the faults of
+    // run 1 (run = 0) and of run 2 (run = 1). The pulse is in run 1 only.
+    task check_pulse_counts;
+        integer run, rk, k, silent, wrong, right, disc, base;
+        begin
+            for (run = 0; run < 2; run = run + 1)
+                for (rk = 0; rk < NO_RISK; rk = rk + 1) begin
+                    // Single transient, per operand set and bit.
+                    silent = 0; wrong = 0; right = 0; disc = 0;
+                    case (MODE)
+                        0: silent = N;
+                        1: begin wrong = N; right = N; end
+                        2: if (run == 1) silent = N;
+                           else begin silent = rk; wrong = N - rk; right = N - rk; end
+                        // rule B checks run 1 (risk at product 0) or else run 2
+                        3: if ((run == 0) ? (rk == 0) : (rk > 0)) begin wrong = N; right = N; end
+                           else silent = N;
+                        default:
+                           if (run == 1) silent = N;
+                           else begin
+                               wrong = N; right = N;
+                               if (rk > 0) disc = rk + 1;
+                           end
+                    endcase
+                    base = run * 125 + TRANSIENT * 25 + rk * 5;
+                    expect_true(pulse_count[base + SILENT]    == SETS * 16 * silent, "pulse: silent");
+                    expect_true(pulse_count[base + DET_WRONG] == SETS * 16 * wrong,  "pulse: detected wrong");
+                    expect_true(pulse_count[base + DET_RIGHT] == SETS * 16 * right,  "pulse: detected right");
+                    expect_true(pulse_count[base + DISCARDED] == SETS * 16 * disc,   "pulse: discarded");
+                    expect_true(pulse_count[base + MASKED]    == 0,                  "pulse: masked");
+
+                    for (k = STUCK; k <= SUMFLIP; k = k + 1) begin
+                        base = run * 125 + k * 25 + rk * 5;
+                        expect_true(pulse_count[base + DET_WRONG] + pulse_count[base + DET_RIGHT] == 0,
+                                    "pulse: stuck-at or sum flip detected");
+                    end
+                    for (k = 0; k < 5; k = k + 1)
+                        if (MODE != 4)
+                            expect_true(pulse_count[run * 125 + k * 25 + rk * 5 + DISCARDED] == 0,
+                                        "pulse: discarded outside rule C");
+                end
+        end
+    endtask
+
     // ---- table rows --------------------------------------------------------
     task write_cell(input integer out, input integer n, input integer total);
         begin
@@ -341,6 +400,23 @@ module mac_campaign #(
                 for (o = 0; o < 5; o = o + 1) total = total + count[kind * 25 + rk * 5 + o];
                 $fwrite(out, " %0d/%0d (%0.1f%%) |", count[kind * 25 + rk * 5 + SILENT],
                         total, 100.0 * count[kind * 25 + rk * 5 + SILENT] / total);
+            end
+            $fwrite(out, "\n");
+        end
+    endtask
+
+    // Pulse trials, single transient: silent share of the faults in one run
+    // (run = 0 or 1), one column per product at which the pulse comes.
+    task write_pulse_silent(input integer out, input integer run);
+        integer o, rk, base, total;
+        begin
+            $fwrite(out, "| %0s | %0d |", build_name(MODE), run + 1);
+            for (rk = 0; rk < NO_RISK; rk = rk + 1) begin
+                base  = run * 125 + TRANSIENT * 25 + rk * 5;
+                total = 0;
+                for (o = 0; o < 5; o = o + 1) total = total + pulse_count[base + o];
+                $fwrite(out, " %0d/%0d (%0.1f%%) |", pulse_count[base + SILENT],
+                        total, 100.0 * pulse_count[base + SILENT] / total);
             end
             $fwrite(out, "\n");
         end
@@ -400,7 +476,7 @@ module tb_mac_campaign;
             $display("TB_RESULT mac_campaign FAIL");
             $finish_and_return(1);
         end
-        $fwrite(csv, "build,operand_set,fault,risk_at_product,run,cycle,bit,target,outcome,latency\n");
+        $fwrite(csv, "build,operand_set,fault,risk_at_product,risk_shape,run,cycle,bit,target,outcome,latency\n");
 
         never_.run_campaign(csv);
         always_.run_campaign(csv);
@@ -454,6 +530,23 @@ module tb_mac_campaign;
         rule_a.write_latency(out);
         rule_b.write_latency(out);
         rule_c.write_latency(out);
+
+        $fwrite(out, "\n## Single transient with a one-cycle risk pulse, by the run that has the fault\n\n");
+        $fwrite(out, "The pulse is in run 1 only, so run 2 has no risk. Cells are silent / trials.\n");
+        $fwrite(out, "The fault tables above count only risk that stays high or never rises; the number\n");
+        $fwrite(out, "of trials at the top also includes these pulse trials.\n\n");
+        $fwrite(out, "| build | run with the fault | risk at product 0 | product 1 | product 2 | product 3 |\n");
+        $fwrite(out, "|---|---|---|---|---|---|\n");
+        never_.write_pulse_silent(out, 0);
+        never_.write_pulse_silent(out, 1);
+        always_.write_pulse_silent(out, 0);
+        always_.write_pulse_silent(out, 1);
+        rule_a.write_pulse_silent(out, 0);
+        rule_a.write_pulse_silent(out, 1);
+        rule_b.write_pulse_silent(out, 0);
+        rule_b.write_pulse_silent(out, 1);
+        rule_c.write_pulse_silent(out, 0);
+        rule_c.write_pulse_silent(out, 1);
         $fclose(csv);
         $fclose(out);
 

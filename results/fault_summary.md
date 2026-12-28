@@ -5,7 +5,7 @@ Simulator: Icarus Verilog version 12.0 (stable) ().
 Rates are shares of each build's own trials. A build with longer runs has more
 trials, so compare the counts as well. Masking depends on the chosen operands.
 
-N = 4, operand sets = 4, random seed = 2024, trials = 149112.
+N = 4, operand sets = 4, random seed = 2024, trials = 259920.
 
 ## Multiply cycles of two back-to-back runs (no fault)
 
@@ -111,3 +111,22 @@ Multiply cycles from the first damaged cycle until err is high (detected trials 
 | rule C | transient | 4096 | 1.50 | 2 |
 | rule C | double_transient | 1728 | 1.22 | 3 |
 | rule C | operand_flip | 2048 | 1.00 | 1 |
+
+## Single transient with a one-cycle risk pulse, by the run that has the fault
+
+The pulse is in run 1 only, so run 2 has no risk. Cells are silent / trials.
+The fault tables above count only risk that stays high or never rises; the number
+of trials at the top also includes these pulse trials.
+
+| build | run with the fault | risk at product 0 | product 1 | product 2 | product 3 |
+|---|---|---|---|---|---|
+| never | 1 | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) |
+| never | 2 | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) |
+| always | 1 | 0/512 (0.0%) | 0/512 (0.0%) | 0/512 (0.0%) | 0/512 (0.0%) |
+| always | 2 | 0/512 (0.0%) | 0/512 (0.0%) | 0/512 (0.0%) | 0/512 (0.0%) |
+| rule A | 1 | 0/512 (0.0%) | 64/448 (14.3%) | 128/384 (33.3%) | 192/320 (60.0%) |
+| rule A | 2 | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) |
+| rule B | 1 | 0/512 (0.0%) | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) |
+| rule B | 2 | 256/256 (100.0%) | 0/512 (0.0%) | 0/512 (0.0%) | 0/512 (0.0%) |
+| rule C | 1 | 0/512 (0.0%) | 0/640 (0.0%) | 0/704 (0.0%) | 0/768 (0.0%) |
+| rule C | 2 | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) | 256/256 (100.0%) |
